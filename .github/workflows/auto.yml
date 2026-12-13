@@ -1,0 +1,22 @@
+name: Radar Tech eBay
+on:
+  schedule:
+    - cron: '0 8,14,20 * * *' # Gira da solo 3 volte al giorno (ore UTC)
+  workflow_dispatch: # Ti permette di avviarlo manualmente con un tap quando vuoi
+
+jobs:
+  run-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Avvia ricerca
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python radar.py
